@@ -1,0 +1,14 @@
+
+/* Chart tooltip theming */
+:root {
+  --tooltip-bg: #ffffff;
+  --tooltip-border: #e5e7eb;
+  --tooltip-text: #111827;
+}
+.dark {
+  --tooltip-bg: #1f2937;
+  --tooltip-border: #374151;
+  --tooltip-text: #f9fafb;
+}
+/* Increase base font */
+html { font-size: 14px; }

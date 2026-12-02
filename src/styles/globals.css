@@ -1,0 +1,593 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   THE THEME
+
+   Light, airy and high-contrast. Everything the user touches —
+   a card, a button, a field — is drawn as a solid white shape
+   with a two-pixel ink outline and a coloured lip beneath it,
+   so the surface feels tactile instead of faint. Colour is
+   carried by the red; weight is carried by the outline, never
+   by grey fills.
+   ═══════════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 4%;
+    /* Secondary text is the same black as body text. Hierarchy is carried by
+       size and weight, not by fading the words out. */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 4%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 4%;
+    /* Placeholders stay grey — the one piece of text that must NOT read as
+       something the user has already typed. */
+    --placeholder: 220 9% 55%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 0 84% 50%;
+    --radius: 0.75rem;
+
+    /* The outline, and the lip that sits under it. */
+    --ink: 0 0% 7%;
+    --ink-soft: 0 0% 88%;
+    --lip: 0 84% 50%;
+    --lip-deep: 0 72% 34%;
+
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 0 0% 12%;
+    --sidebar-accent: 0 84% 50%;
+  }
+
+  /* Dark keeps the same shapes and the same weight — only the
+     paper turns black, so nothing about the layout shifts. */
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 96%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 96%;
+    --placeholder: 0 0% 50%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 0 84% 50%;
+
+    --ink: 0 0% 88%;
+    --ink-soft: 0 0% 22%;
+    --lip: 0 84% 50%;
+    --lip-deep: 0 72% 34%;
+
+    --sidebar: 0 0% 9%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-accent: 0 84% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1, 'tnum' 1;
+  }
+
+  /* ─── Fields ───────────────────────────────────────────────
+     Every text box, number box, date box and dropdown in the
+     application, wherever it was written, gets the same solid
+     outline and the same generous height. This is done once
+     here rather than in each screen so no field can drift. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  select {
+    border-width: 2px;
+    border-color: hsl(var(--ink-soft));
+    border-radius: 0.7rem;
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+    font-weight: 500;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+  textarea:focus,
+  select:focus {
+    border-color: hsl(var(--lip));
+    outline: none;
+    box-shadow: 0 0 0 3px hsl(var(--lip) / 0.14);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: hsl(var(--placeholder));
+    font-weight: 400;
+  }
+
+  /* ─── Dropdowns ────────────────────────────────────────────
+     A select is the control this application asks for most, so it
+     is given a face of its own: a soft red edge, a generous curve,
+     and a chevron drawn to match rather than the operating
+     system's default arrow. */
+  select {
+    border-color: hsl(var(--lip) / 0.35);
+    border-radius: 0.8rem;
+    padding-right: 2.25rem !important;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23DC2626' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 0.9rem;
+  }
+
+  select:hover {
+    border-color: hsl(var(--lip) / 0.6);
+  }
+
+  select:focus {
+    border-color: hsl(var(--lip));
+    box-shadow: 0 0 0 3px hsl(var(--lip) / 0.16);
+  }
+
+  select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-image: none;
+  }
+
+  /* A date box gets the same curve, and its picker icon tinted to match. */
+  input[type='date'],
+  input[type='time'] {
+    border-radius: 0.8rem;
+    cursor: pointer;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.75;
+    filter: invert(21%) sepia(89%) saturate(3000%) hue-rotate(350deg) brightness(90%) contrast(95%);
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator,
+  .dark input[type='time']::-webkit-calendar-picker-indicator {
+    filter: invert(35%) sepia(90%) saturate(2500%) hue-rotate(345deg) brightness(105%);
+  }
+
+  /* ─── Buttons ──────────────────────────────────────────────
+     The red action button is the one thing the eye should find
+     on any screen, so it is given the same weight everywhere:
+     bold, rounded, and sitting on a darker lip. Restricted to
+     real buttons so the red brand tile, the progress bar and
+     the avatar are left alone. */
+  button[class*='bg-bss-red'],
+  a[class*='bg-bss-red'] {
+    border-radius: 0.7rem;
+    font-weight: 700;
+    box-shadow: 0 3px 0 0 hsl(var(--lip-deep));
+  }
+
+  button[class*='bg-bss-red']:active,
+  a[class*='bg-bss-red']:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 hsl(var(--lip-deep));
+  }
+
+  button[class*='bg-bss-red']:disabled {
+    box-shadow: none;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer components {
+  /* ─── Behind A Dialogue ────────────────────────────────────
+     The page is dimmed and blurred, never tinted. This has to
+     be its own colour rather than the ink token: ink is
+     near-black on white paper but near-WHITE on black, so
+     `bg-ink/45` washed every dark-mode popup pale grey and hid
+     the blur underneath it. A scrim is dark in both themes,
+     because its job is to put the page in shadow. */
+  .scrim {
+    background-color: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+  .dark .scrim {
+    /* Darker again — a black page needs more separation from the
+       dialogue in front of it, not less. */
+    background-color: rgb(0 0 0 / 0.72);
+  }
+
+  /* ─── The Dropdown ─────────────────────────────────────────
+     `Select.tsx` draws its own list so that the open state can
+     carry the theme — a browser will not let a native one be
+     styled. The closed control keeps exactly the face the native
+     `select` had, so nothing on any screen moves. */
+  .select-trigger {
+    @apply inline-flex items-center justify-between gap-2 text-[13px] font-semibold;
+    width: auto;
+    max-width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.7rem 0.5rem 0.85rem;
+    border: 2px solid hsl(var(--lip) / 0.35);
+    border-radius: 0.8rem;
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .select-trigger:hover:not(:disabled) { border-color: hsl(var(--lip) / 0.6); }
+  .select-trigger:focus-visible,
+  .select-trigger[aria-expanded='true'] {
+    border-color: hsl(var(--lip));
+    outline: none;
+    box-shadow: 0 0 0 3px hsl(var(--lip) / 0.16);
+  }
+  .select-trigger:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* The label and an invisible copy of every option share one grid cell, so
+     the control is always as wide as its widest choice — exactly what a
+     native select does, and what stops a filter bar jumping about as it is
+     used. A caller passing `w-full` still wins, as it did before. */
+  .select-label {
+    display: grid;
+    min-width: 0;
+    text-align: left;
+  }
+  .select-label > * { grid-area: 1 / 1; min-width: 0; }
+  .select-sizer {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .select-sizer > span { display: block; white-space: nowrap; }
+  /* Nothing chosen yet reads as a prompt, not as an answer. */
+  .select-trigger-empty { color: hsl(var(--placeholder)); font-weight: 500; }
+
+  /* The list itself: the red edge and the curve the user asked for,
+     sitting on the same lip every other raised surface in the
+     application sits on. */
+  .select-menu {
+    position: fixed;
+    /* Above every dialog in the application. A dropdown belongs to whatever
+       opened it, so it can never be allowed to fall behind that thing —
+       which is what happens the moment a form sits at a higher layer. */
+    z-index: 10000;
+    max-height: 18rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.3rem;
+    border: 2px solid hsl(var(--lip));
+    border-radius: 0.9rem;
+    background-color: hsl(var(--card));
+    box-shadow: 0 4px 0 0 hsl(var(--lip) / 0.55), 0 12px 28px -8px rgb(0 0 0 / 0.28);
+  }
+  .select-option {
+    @apply flex items-center justify-between gap-2 text-[13px] font-semibold;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.55rem;
+    cursor: pointer;
+    color: hsl(var(--foreground));
+  }
+  .select-option-active { background-color: hsl(var(--lip) / 0.1); }
+  .select-option-selected { color: hsl(var(--lip)); }
+  .select-option-disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* A panel. Solid white, outlined in ink, sitting on a red lip. */
+  .card-bold {
+    @apply bg-card rounded-2xl border-2 border-ink shadow-lip;
+  }
+
+  /* The same panel, quieter — for a summary or a nested block that
+     should not compete with the panel it sits beside. */
+  .card-quiet {
+    @apply bg-card rounded-2xl border-2 border-ink-soft;
+  }
+
+  /* The secondary action: white, outlined, bold, pressable. */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-card
+           px-4 py-2 text-[13px] font-bold text-foreground shadow-lip-ink
+           transition-transform hover:-translate-y-px active:translate-y-0.5
+           active:shadow-none disabled:opacity-40 disabled:shadow-none;
+  }
+
+  /* The primary action. The lip and radius come from the global
+     button rule above, so this only has to carry colour and size. */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-bss-red px-5 py-2.5
+           text-[13px] font-bold text-white transition-transform
+           hover:-translate-y-px hover:bg-red-700 disabled:opacity-40;
+  }
+
+  /* The small red caps that name a block — "REASON 1". */
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em] text-bss-red;
+  }
+
+  /* The column every page is built in: centred, with equal air on
+     both sides, so a short page reads as composed rather than as
+     content that failed to fill the screen. */
+  .page-column {
+    @apply mx-auto w-full max-w-page;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .sidebar-collapsed .sidebar-label {
+    @apply hidden;
+  }
+}
+
+/* ─── Dark Mode Fixes ─────────────────────────────────────── */
+@layer base {
+  /* Fields already take their colour from the tokens above, so
+     dark mode only has to fix what the browser draws itself. */
+  .dark select option {
+    @apply bg-gray-900 text-gray-100;
+  }
+
+  /* Table rows */
+  .dark tr:hover {
+    @apply bg-gray-800/40;
+  }
+
+  /* Modal/dialog backgrounds */
+  .dark .bg-white {
+    --tw-bg-opacity: 1;
+  }
+
+  /* Badges with light backgrounds */
+  .dark [class*="bg-red-50"] { @apply bg-red-950/30; }
+  .dark [class*="bg-green-50"] { @apply bg-green-950/30; }
+  .dark [class*="bg-blue-50"] { @apply bg-blue-950/30; }
+  .dark [class*="bg-amber-50"] { @apply bg-amber-950/30; }
+  .dark [class*="bg-purple-50"] { @apply bg-purple-950/30; }
+
+  /* Cards in dark mode */
+  .dark [class*="bg-muted/20"] {
+    @apply bg-gray-800/30;
+  }
+  .dark [class*="bg-muted/30"] {
+    @apply bg-gray-800/40;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRINT — and therefore PDF
+
+   Printing the real page is what makes the PDF look like the
+   application rather than a table of text. The chrome comes
+   off, the paper turns white, and the panels keep their
+   outlines and their red lip so the document is recognisably
+   this product.
+   ═══════════════════════════════════════════════════════════ */
+@media print {
+  /* Paper is white and the theme's dark mode must not follow us onto it. */
+  :root, :root.dark {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 4%;
+    --ink: 0 0% 7%;
+    --ink-soft: 0 0% 80%;
+    --border: 0 0% 80%;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm 10mm 14mm;
+  }
+
+  html, body {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Colours must survive the printer's "save ink" instincts, or the red
+     lip and the status colours disappear and the document loses meaning. */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* The application shell is navigation, not content. */
+  aside,
+  header,
+  .print\:hidden,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  /* The scrolling frame becomes an ordinary flowing document. */
+  body > div,
+  main,
+  main > div {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  main > div {
+    padding: 0 !important;
+  }
+
+  .page-column {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Anything that scrolled sideways on screen must show in full on paper. */
+  .overflow-x-auto,
+  .overflow-auto,
+  .overflow-y-auto {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  /* Panels keep their shape — this is the point of printing the page. */
+  .card-bold,
+  .card-quiet {
+    break-inside: avoid;
+    box-shadow: 0 3px 0 0 hsl(var(--lip)) !important;
+  }
+
+  /* A table that splits across pages repeats its heading. */
+  thead { display: table-header-group; }
+  tr, img, figure { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+
+  /* Controls are not part of a printed document — but a great many
+     figures in this application are drawn as buttons so they can be
+     clicked through to (every KPI tile is one). Only real controls are
+     removed; anything that is content stays. */
+  .btn-primary,
+  .btn-outline,
+  select,
+  .select-trigger,
+  .select-menu,
+  input[type="search"],
+  [role="tablist"] button,
+  button[title*="Delete"],
+  button[title*="Edit"] {
+    display: none !important;
+  }
+
+  /* A disclosure prints open — the data underneath it is the reason
+     the page was printed. */
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+
+  /* A field's value still matters on paper, so the box is flattened
+     to plain text rather than removed. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea {
+    border: none !important;
+    padding-left: 0 !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+
+  /* The printed sheet says what it is and when it was taken. */
+  .print-header { display: block !important; }
+}
+
+/* On screen the print header is not part of the page at all. */
+.print-header { display: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   SMALL SCREENS
+
+   The layout is fluid to begin with — a centred column, wrapping
+   flex rows, grids that step down at sm/lg/xl. What follows is
+   the handful of places where a fixed size would otherwise cut
+   content off or force the page to scroll sideways.
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  /* Headings scale down so a long page title cannot push the
+     Export button off the edge. */
+  h1 { font-size: 22px !important; line-height: 1.15 !important; }
+
+  /* Panels keep their outline but give the content its width back. */
+  .card-bold, .card-quiet { border-radius: 1rem; }
+  .card-bold.p-6, .card-quiet.p-6 { padding: 1rem !important; }
+  .card-bold.p-7, .card-bold.p-8 { padding: 1.15rem !important; }
+
+  /* A dialogue on a phone is the screen, not a floating card. */
+  [class*="w-[min("] {
+    width: 100% !important;
+    max-height: 92vh !important;
+  }
+
+  /* ─── Fixed grids become one column ────────────────────────
+     Two form fields cannot share 390px without their labels
+     running into each other. A grid that was never given a
+     small-screen variant stacks instead. Add `cols-keep` to the
+     rare row that genuinely must stay side by side. */
+  .grid-cols-2:not(.cols-keep),
+  .grid-cols-3:not(.cols-keep),
+  .grid-cols-4:not(.cols-keep),
+  .grid-cols-5:not(.cols-keep),
+  .grid-cols-6:not(.cols-keep) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* A row of controls wraps rather than squeezing or clipping — except
+     the topbar, which has a fixed height and would clip its second line. */
+  .flex.items-center.justify-between:not(header) { flex-wrap: wrap; }
+
+  /* Anything holding text in a flex row must be allowed to shrink,
+     or it pushes its neighbours out of the box. */
+  .truncate { min-width: 0; }
+
+  /* Tabs and stage bars scroll sideways instead of stacking into
+     an unreadable pile. */
+  [role="tablist"] {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  [role="tablist"]::-webkit-scrollbar { display: none; }
+}
+
+/* A table is the one thing that genuinely cannot reflow — so it
+   scrolls inside its own panel rather than widening the page. */
+@media (max-width: 1023px) {
+  table { min-width: 560px; }
+}
+
+/* Nothing may push the document sideways; a wide table scrolls
+   within its own container instead. */
+html, body { max-width: 100%; overflow-x: hidden; }
